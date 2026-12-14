@@ -1,0 +1,7 @@
+import {ROWS,COLS,equal} from './engine.js';
+const asset=p=>new URL('../assets/'+p,import.meta.url).href;
+export function createRenderer(board,spec){const cells=new Map();const key=p=>p.join(',');let layout=null;
+function mount(next){layout=next;cells.clear();board.replaceChildren();for(let r=ROWS-1;r>=0;r--)for(let c=0;c<COLS;c++){const p=[r,c],el=document.createElement('div');el.className='cell';el.dataset.r=r;el.dataset.c=c;if(layout.walls.some(w=>equal(w,p)))el.classList.add('hole');else if(equal(layout.t,p))el.classList.add('target');el.setAttribute('aria-hidden','true');cells.set(key(p),el);board.append(el);}}
+function sprite(p,path,fraction,x=.5,y=.5,kind=''){const el=document.createElement('img');el.src=asset(path);el.alt='';el.draggable=false;el.className='sprite '+kind;el.style.cssText=`width:${fraction*100}%;height:${fraction*100}%;left:${x*100}%;top:${y*100}%`;cells.get(key(p)).append(el);}
+function render(state){for(const cell of cells.values())cell.replaceChildren();layout.numbers.forEach((n,i)=>{for(const [x,y] of spec.cookie.patterns_xy_index[state.vals[i]])sprite(n.p,spec.cookie.path,spec.cookie.canvas_fraction,spec.cookie.axis_centers[x],spec.cookie.axis_centers[y],'cookie');});if(equal(state.a,state.b))sprite(state.a,spec.cats.meet_off_target,spec.cats.canvas_fraction,.5,.5,'cat');else{sprite(state.a,'characters/white_idle.png',spec.cats.canvas_fraction,.5,.5,'cat');sprite(state.b,'characters/black_idle.png',spec.cats.canvas_fraction,.5,.5,'cat');}}
+return {mount,render};}

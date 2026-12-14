@@ -1,0 +1,221 @@
+{
+  "version": "2.0",
+  "background": "#F5F0EC",
+  "cell": {
+    "fill": "transparent",
+    "border_color": "#1A1718",
+    "border_style": "round dots; use exact normal_perimeter.svg",
+    "radius_fraction": 0.19,
+    "gap_css_px": 5,
+    "perimeter_svg": "normal_perimeter.svg"
+  },
+  "hole": {
+    "reserve_grid_position": true,
+    "border": "none",
+    "fill": "none",
+    "marker": "none"
+  },
+  "cookie": {
+    "path": "gameplay/cookie.png",
+    "canvas_fraction": 0.3,
+    "axis_centers": [
+      0.23,
+      0.5,
+      0.77
+    ],
+    "patterns_xy_index": {
+      "0": [],
+      "1": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2": [
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "3": [
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "4": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "5": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "6": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    }
+  },
+  "target": {
+    "type": "outline_perimeter",
+    "svg": "target_perimeter.svg",
+    "heart_count": 8,
+    "color": "#E65A57",
+    "fill": "none",
+    "centers_viewbox_64": [
+      [
+        5,
+        5
+      ],
+      [
+        32,
+        2
+      ],
+      [
+        59,
+        5
+      ],
+      [
+        62,
+        32
+      ],
+      [
+        59,
+        59
+      ],
+      [
+        32,
+        62
+      ],
+      [
+        5,
+        59
+      ],
+      [
+        2,
+        32
+      ]
+    ],
+    "viewBox": [
+      -4,
+      -4,
+      72,
+      72
+    ],
+    "inset_percent": -6.25,
+    "stroke_width_viewbox": 1.55,
+    "replace_normal_perimeter": true,
+    "same_cell_size": true,
+    "occupied_cat_canvas_fraction": 0.96,
+    "occupied_cat_center": [
+      0.5,
+      0.5
+    ]
+  },
+  "heart": {
+    "path": "gameplay/heart.png",
+    "scale": "uniform"
+  },
+  "cats": {
+    "canvas_fraction": 0.96,
+    "center": [
+      0.5,
+      0.5
+    ],
+    "object_fit": "contain",
+    "meet_off_target": "couple/yinyang.png",
+    "meet_off_target_wins": false
+  },
+  "layout": {
+    "rows": 7,
+    "columns": 5,
+    "cell_max_css_px": 64,
+    "cell_formula": "min(64px, (100vw - 40px - 4*gap)/5, (100dvh - 180px - 6*gap)/7)",
+    "header_button_css_px": [
+      44,
+      44
+    ],
+    "level_font_css_px": 26,
+    "font_family": "Pixelify Sans",
+    "footer_button_css_px": [
+      72,
+      66
+    ],
+    "footer_icon_css_px": [
+      54,
+      54
+    ],
+    "footer_gap_css_px": 26,
+    "footer_radius_css_px": 18,
+    "footer_border_css_px": 1.5,
+    "footer_border_color": "#D9D0D0"
+  },
+  "paths_relative_to": "assets/ (pack root)"
+}

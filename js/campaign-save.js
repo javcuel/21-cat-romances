@@ -1,0 +1,12 @@
+import {createSession} from './session.js';
+import {levels,canOpen,allMain,isExtra} from './campaign.js';
+export const CAMPAIGN_KEY='21-cat-romances:campaign:1';
+// D04b: final catalog isolated from DEV saves; completion matches exact level version.
+const SAVE_PATH_LIMIT=20000, SAVE_MAX_CHARS=2500000;
+export function restoreCampaign(storage){let raw=null,available=true,recovered=false;try{const str=storage.getItem(CAMPAIGN_KEY);if(str){if(str.length>SAVE_MAX_CHARS)throw new SyntaxError('oversize');raw=JSON.parse(str);if(!raw||typeof raw!=='object'||raw.schema!==1)recovered=true;}}catch(e){if(e instanceof SyntaxError)recovered=true;else available=false;}
+ const valid=raw?.schema===1,completed=new Set(),sessions=[];
+ for(let i=0;i<levels.length;i++){const l=levels[i],allowed=canOpen(i,completed);let s=createSession(l);if(valid&&allowed){const snap=raw.sessions?.[l.id];if(snap!=null){try{if(!Array.isArray(snap.path)||snap.path.length>SAVE_PATH_LIMIT)throw Error('invalid path');s=createSession(l,snap);}catch{recovered=true;}}const v=raw.completed?.[l.id];if(s.completed||v===l.version)completed.add(l.id);if(!s.completed)s.restart();}sessions.push(s);}
+ let index=valid?levels.findIndex(l=>l.id===raw.activeId):-1;const open=canOpen(index,completed);let scene=valid&&['intro','menu','game','how','victory','campaign','extras'].includes(raw.scene)?raw.scene:'intro';
+ if(['campaign','extras'].includes(scene)&&!allMain(completed))scene='menu';if(['game','victory','campaign'].includes(scene)&&!open)scene='menu';if(scene==='victory'&&!sessions[index]?.completed)scene='game';if(scene==='game'&&sessions[index]?.completed)scene='victory';if(scene==='campaign'&&(!allMain(completed)||isExtra(index)||!sessions[index]?.completed))scene='menu';return {sessions,completed,index:open?index:0,scene,available,recovered};
+}
+export function storeCampaign(storage,sessions,completed,index,scene){const data={schema:1,activeId:levels[index]?.id,scene,completed:Object.fromEntries(levels.filter(l=>completed.has(l.id)).map(l=>[l.id,l.version])),sessions:Object.fromEntries(levels.map((l,i)=>[l.id,sessions[i].completed?sessions[i].serialize():{...sessions[i].serialize(),path:[]}]))};try{if(Object.values(data.sessions).some(s=>s.path.length>SAVE_PATH_LIMIT))return false;const raw=JSON.stringify(data);if(raw.length>SAVE_MAX_CHARS)return false;storage.setItem(CAMPAIGN_KEY,raw);return true;}catch{return false;}}

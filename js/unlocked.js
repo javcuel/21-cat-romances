@@ -1,0 +1,11 @@
+// Build the surprise UI only after completion. No hidden pre-unlock DOM or links.
+const asset=p=>new URL('../assets/'+p,import.meta.url).href;
+const image=(p,alt='')=>`<img src="${asset(p)}" alt="${alt}">`;
+const hearts=()=>`<div class="hearts" aria-hidden="true">${image('gameplay/heart.png').repeat(3)}</div>`;
+const ornament=()=>`<div class="ornament" aria-hidden="true"><i></i>${image('gameplay/heart.png')}<i></i></div>`;
+export function mountUnlocked({go,makeChoices}){
+  const link=document.createElement('button');link.id='extrasOpen';link.className='extra-link';link.innerHTML=image('gameplay/heart.png')+'Extras';link.onclick=()=>go('extras');document.querySelector('#menu .quick').append(link);document.querySelector('#menu .quick').classList.add('unlocked');
+  const extras=document.createElement('main');extras.id='extras';extras.className='selector';extras.hidden=true;extras.innerHTML=`<header><button id="extrasBack" aria-label="Back to level select">${image('ui/back.png')}</button><h1>Extras</h1><button data-sound-toggle aria-label="Mute sound" aria-pressed="false">${image('ui/sound_on.png')}</button></header><div class="extra-body"><div class="extra-hero">${image('gameplay/heart.png')}</div><p class="extra-notice">9 new levels to discover</p><div class="rule-line"></div><section id="extraChoices" class="level-grid" aria-label="Extra levels"></section></div>`;
+  const campaign=document.createElement('main');campaign.id='campaign';campaign.hidden=true;campaign.innerHTML=`<h1>CAMPAIGN<span>COMPLETE!</span></h1>${ornament()}<div class="art">${hearts()}<img class="pair" src="${asset('couple/hug.png')}" alt="Two cats hugging"></div><h2>Extras unlocked!</h2><p class="reveal-copy">9 new levels to discover</p><div class="paws" aria-hidden="true">${image('ui/paw_available.png').repeat(9)}</div><div class="actions"><button class="action primary" id="goExtras">Go to Extras</button><button class="action" id="campaignSelect">Back to level select</button></div><div class="campaign-footer">${ornament()}</div>`;
+  document.body.append(extras,campaign);extras.querySelector('#extrasBack').onclick=()=>go('menu');campaign.querySelector('#goExtras').onclick=()=>go('extras');campaign.querySelector('#campaignSelect').onclick=()=>go('menu');makeChoices(extras.querySelector('#extraChoices'),true);
+}
